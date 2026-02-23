@@ -6,7 +6,7 @@ import {
   TextField,
 } from "@mui/material";
 import { Formik, Form, type FormikHelpers } from "formik";
-import { Link } from "react-router";
+import Link from "next/link";
 import * as Yup from "yup";
 
 interface RegisterFormValues {
@@ -111,7 +111,7 @@ const RegisterForm = (props: RegisterFormProps) => {
             </Form>
           )}
         </Formik>
-        <Link to="/login">Already have an account? Login</Link>
+        <Link href="/login">Already have an account? Login</Link>
       </CardContent>
     </Card>
   );

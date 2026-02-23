@@ -7,6 +7,10 @@ class UserApi extends ApiWrapper {
   async userRegister(data: { username: string; password: string }) {
     return await this.post<{ id: number; username: string }>("/register", data);
   }
+
+  async getMyProfile() {
+    return await this.get<{ id: number; username: string }>("/my-profile");
+  }
 }
 
 const userApi = new UserApi("users");

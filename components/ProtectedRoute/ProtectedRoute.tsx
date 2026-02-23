@@ -1,14 +1,17 @@
-import { redirect } from "next/navigation"
-import { cookies } from "next/headers"
-const ProtectedRoute = async ({ children }: { children: React.ReactNode }) => {
-  const cooki = await cookies();
-  const token = cooki.get("token")?.value;
+"use client";
 
-  if (!token) {
-    redirect("/login")
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux-store/store";
+import { useRouter } from "next/navigation";
+const ProtectedRoute = async ({ children }: { children: React.ReactNode }) => {
+  const router = useRouter();
+  const auth = useSelector(
+    (state: RootState) => state.authorization.authorizated,
+  );
+  if (!auth) {
+    router.push("/login");
   }
   return <>{children}</>;
-
 };
 
 export default ProtectedRoute;

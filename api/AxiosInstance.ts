@@ -1,17 +1,15 @@
 import axios from "axios";
-//import store from "../redux-store/store";
-//import { logOut } from "../slices/authorizationSlice";
-import { cookies } from "next/headers";
+import store from "../redux-store/store";
+import { logOut } from "../slices/authorizationSlice";
 import { redirect } from "next/navigation";
+import { getToken, removeToken } from "@/utils/tokenCookies";
 const AxiosInstance = axios.create({
-  baseURL: process.env.BASE_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_BASE_API_URL,
 });
 
-/*
 AxiosInstance.interceptors.request.use(
-  async (config) => {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+  (config) => {
+    const token = getToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -26,11 +24,12 @@ AxiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401 || error.response?.status === 403) {
-      //store.dispatch(logOut());
+      store.dispatch(logOut());
+      removeToken();
       redirect("/login");
     }
     return Promise.reject(error);
   },
 );
-*/
+
 export default AxiosInstance;

@@ -1,3 +1,4 @@
+"use client";
 import { configureStore } from "@reduxjs/toolkit";
 import authorizationReducer from "../slices/authorizationSlice";
 const store = configureStore({

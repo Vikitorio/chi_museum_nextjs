@@ -3,6 +3,7 @@ import {
   Button,
   CircularProgress,
   Collapse,
+  Divider,
   List,
   TextField,
 } from "@mui/material";
@@ -17,12 +18,14 @@ interface CommentStripeProps {
   myId: number | null;
   commentCount: number;
   isOpen: boolean;
+  changeCommentCounter: (num: number) => void;
 }
 
 const CommentStripe = ({
   postId,
   myId,
   commentCount,
+  changeCommentCounter,
   isOpen,
 }: CommentStripeProps) => {
   const [comments, setComments] = useState<CommentInterface[]>([]);
@@ -43,6 +46,7 @@ const CommentStripe = ({
       manual: true,
       onSuccess: () => {
         setNewComment("");
+        changeCommentCounter(1);
         loadComments();
       },
     },
@@ -50,6 +54,7 @@ const CommentStripe = ({
 
   const handleCommentDeleted = (id: number) => {
     setComments((prev) => prev.filter((c) => c.id !== id));
+    changeCommentCounter(-1);
   };
 
   const handleSubmit = () => {
@@ -67,6 +72,7 @@ const CommentStripe = ({
         }
       }}
     >
+      <Divider />
       <Box sx={{ padding: "10px 16px 6px 16px", display: "flex", gap: 1 }}>
         <TextField
           fullWidth

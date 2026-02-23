@@ -1,11 +1,11 @@
-import { useNavigate } from "react-router";
-import exhibitsApi from "../../api/ExhibitsApi";
-import NewPostForm from "../../components/NewPostForm/NewPostForm";
+"use client";
+import exhibitsApi from "@/api/ExhibitsApi";
+import NewPostForm from "@/components/NewPostForm/NewPostForm";
 import { useState } from "react";
 import { CircularProgress } from "@mui/material";
-
-const NewPostPage = () => {
-  const navigate = useNavigate();
+import { useRouter } from "next/navigation";
+const NewExhibitPage = () => {
+  const router = useRouter();
   const [postSaving, setPostSaving] = useState(false);
   const handleSubmit = async ({
     description,
@@ -21,7 +21,7 @@ const NewPostPage = () => {
     formData.append("description", description);
     const response = await exhibitsApi.addNewExhibit(formData);
     if (response.status === 201) {
-      navigate("/home");
+      router.push("/");
     }
     setPostSaving(false);
   };
@@ -43,4 +43,4 @@ const NewPostPage = () => {
   );
 };
 
-export default NewPostPage;
+export default NewExhibitPage;

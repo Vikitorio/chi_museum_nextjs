@@ -1,22 +1,16 @@
 import {
   Avatar,
-  Badge,
   Box,
   Card,
-  CardActions,
   CardContent,
   CardHeader,
   CardMedia,
   Divider,
-  IconButton,
+  Typography,
 } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
-import SpeakerNotesIcon from "@mui/icons-material/SpeakerNotes";
-//import { useRequest } from "ahooks";
-import exhibitsApi from "../../api/ExhibitsApi";
-import CommentStripe from "../CommentStripe/CommentStripe";
-import DeleteConfirmationModal from "../DeleteConfirmationModal/DeleteConfirmationModal";
+
 import dateFormatter from "@/utils/dateFormatter";
+import PostActions from "./PostActions/PostActions";
 
 interface PostProps {
   id: number;
@@ -34,31 +28,14 @@ interface PostProps {
 
 const Post = (props: PostProps) => {
   const [date, time] = dateFormatter(props.createdAt);
-  //const [isCommentsOpen, setIsCommentsOpen] = useState<boolean>(false);
-  //const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false);
 
-  /*const { run: runDelete, loading: deleteLoading } = useRequest(
-    () => exhibitsApi.deleteExhibit(props.id),
-    {
-      manual: true,
-      onSuccess: () => {
-        setDeleteDialogOpen(false);
-        props.onDeleted?.(props.id);
-      },
-    },
-  );
-*/
-  /*const toggleCommentSection = () => {
-    setIsCommentsOpen(!isCommentsOpen);
-  };
-*/
   return (
     <>
       <Card sx={{ width: "500px" }}>
         <CardHeader
           avatar={<Avatar>{props.user.username.slice(0, 1)}</Avatar>}
           title={props.user.username}
-        subheader={date + ", " + time}
+          subheader={date + ", " + time}
         />
         <CardContent>
           <CardMedia
@@ -71,42 +48,15 @@ const Post = (props: PostProps) => {
               minHeight: "350px",
             }}
           />
-          <Box>{props.description}</Box>
+          <Typography variant="body1">{props.description}</Typography>
+          <Divider />
+          <PostActions
+            postId={props.id}
+            user={props.user}
+            commentCount={props.commentCount}
+          />
         </CardContent>
-        <Divider />
-        {/*<CardActions>
-          <Box sx={{ marginLeft: "auto" }}>
-            <IconButton
-              onClick={() => {
-                toggleCommentSection();
-              }}
-            >
-              <Badge badgeContent={props.commentCount} color="primary">
-                <SpeakerNotesIcon />
-              </Badge>
-            </IconButton>
-            {props.user.id === props.myId && (
-              <IconButton onClick={() => setDeleteDialogOpen(true)}>
-                <DeleteIcon color="error" />
-              </IconButton>
-            )}
-          </Box>
-        </CardActions>*/}
-        <Divider />
-        {/*<CommentStripe
-          postId={props.id}
-          myId={props.myId}
-          commentCount={props.commentCount}
-          isOpen={isCommentsOpen}
-        />*/}
       </Card>
-      {/*<DeleteConfirmationModal
-        deleteDialogOpen={deleteDialogOpen}
-        loading={deleteLoading}
-        onConfirm={runDelete}
-        setDeleteDialogOpen={setDeleteDialogOpen}
-        title="Delete Post?"
-      />*/}
     </>
   );
 };

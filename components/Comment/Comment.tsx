@@ -41,6 +41,7 @@ const Comment = (props: CommentProps) => {
       },
     },
   );
+  console.log(props.user.id, props.myId);
   return (
     <>
       <ListItem alignItems="flex-start">

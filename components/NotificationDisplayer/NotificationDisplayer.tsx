@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useSnackbar } from "notistack";
 //import { NotificationContext } from "../../providers/NotificationProvider/NotificationProvider";

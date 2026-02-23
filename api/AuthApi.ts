@@ -1,6 +1,4 @@
 import ApiWrapper from "./ApiWrapper";
-
-import { cookies } from "next/headers"
 class AuthApi extends ApiWrapper {
   constructor(rootUrl: string) {
     super(rootUrl);
@@ -11,17 +9,7 @@ class AuthApi extends ApiWrapper {
       userId: string;
       access_token: string;
     }>("/auth/login", data);
-    if (response.status == 200) {
-      const cookieStore = await cookies()
-      cookieStore.set("token", response.data.access_token, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "lax",
-        path: "/",
-      })
-      return response.data;
-    }
-
+    return response.data;
   }
 }
 

@@ -23,21 +23,11 @@ const StripePage = async ({ params }: { params: { page: string } }) => {
       <Stack spacing={3} sx={{ paddingBottom: "64px", alignItems: "center" }}>
         {data?.data &&
           data.data.map((post) => {
-            return (
-              <Post
-                key={post.id}
-                onDeleted={() => { }}
-                {...post}
-              />
-            );
-          })
-        }
+            return <Post key={post.id} onDeleted={() => {}} {...post} />;
+          })}
       </Stack>
       {data && (
-        <PaginationPanel
-          defaultPage={Number(page)}
-          count={data.lastPage}
-        />
+        <PaginationPanel defaultPage={Number(page)} count={data.lastPage} />
       )}
     </>
   );

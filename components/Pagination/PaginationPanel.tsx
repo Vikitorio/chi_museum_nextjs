@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { Box, Pagination, PaginationItem } from "@mui/material";
 import Link from "next/link";
 interface PaginationPanelProps {
@@ -31,8 +31,13 @@ const PaginationPanel = (props: PaginationPanelProps) => {
             borderColor: "primary.contrastText",
           },
         }}
-        renderItem={(item) => <PaginationItem component={Link} href={`/stripes/${item.page}`}{...item} />
-        }
+        renderItem={(item) => (
+          <PaginationItem
+            component={Link}
+            href={`/stripes/${item.page}`}
+            {...item}
+          />
+        )}
       />
     </Box>
   );

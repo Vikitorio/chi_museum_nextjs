@@ -1,7 +1,7 @@
-import ProtectedRoute from "@/components/ProtectedRoute/ProtectedRoute"
+import ProtectedRoute from "@/components/ProtectedRoute/ProtectedRoute";
 
 const UserProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-    return (<ProtectedRoute >{children}</ProtectedRoute>)
-}
+  return <ProtectedRoute>{children}</ProtectedRoute>;
+};
 
 export default UserProtectedRoute;
