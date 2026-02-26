@@ -8,9 +8,9 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
-import dateFormatter from "../../utils/dateFormatter";
+import dateFormatter from "@/utils/dateFormatter";
 import { useRequest } from "ahooks";
-import commentApi from "../../api/CommentApi";
+import commentApi from "@/api/CommentApi";
 import { useState } from "react";
 import DeleteIcon from "@mui/icons-material/Delete";
 import DeleteConfirmationModal from "../DeleteConfirmationModal/DeleteConfirmationModal";

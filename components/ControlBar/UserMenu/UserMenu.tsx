@@ -4,48 +4,46 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux-store/store";
-import { logOut } from "@/slices/authorizationSlice";
 import { useRouter } from "next/navigation";
-import { removeToken } from "@/utils/tokenCookies";
+import { logOut } from "@/redux-store/slices/authorizationSlice";
 const UserMenu = () => {
-  const router = useRouter();
-  const [userMenuAnchor, setUserMenuAnchor] = useState<null | HTMLElement>(
-    null,
-  );
-  const toggleUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setUserMenuAnchor(event.currentTarget);
-  };
-  const dispatch = useDispatch();
-  const auth = useSelector(
-    (state: RootState) => state.authorization.authorizated,
-  );
-  const logOutAndNavigate = () => {
-    dispatch(logOut());
-    removeToken();
-    router.push("/login");
-  };
+    const dispatch = useDispatch();
+    const router = useRouter();
+    const [userMenuAnchor, setUserMenuAnchor] = useState<null | HTMLElement>(
+        null,
+    );
+    const toggleUserMenu = (event: React.MouseEvent<HTMLElement>) => {
+        setUserMenuAnchor(event.currentTarget);
+    };
+    const auth = useSelector(
+        (state: RootState) => state.authorization.authorizated,
+    );
+    const logOutAndNavigate = () => {
+        dispatch(logOut());
+        router.push("/login");
+    };
 
-  const goToAuthorization = () => {
-    router.push("/login");
-  };
-  return (
-    <Box>
-      <IconButton aria-label="Home" color="inherit" onClick={toggleUserMenu}>
-        <AccountCircleIcon />
-      </IconButton>
-      <Menu
-        open={Boolean(userMenuAnchor)}
-        anchorEl={userMenuAnchor}
-        onClose={() => setUserMenuAnchor(null)}
-      >
-        {auth ? (
-          <MenuItem onClick={logOutAndNavigate}>Log out</MenuItem>
-        ) : (
-          <MenuItem onClick={goToAuthorization}>Login</MenuItem>
-        )}
-      </Menu>
-    </Box>
-  );
+    const goToAuthorization = () => {
+        router.push("/login");
+    };
+    return (
+        <Box>
+            <IconButton aria-label="Home" color="inherit" onClick={toggleUserMenu}>
+                <AccountCircleIcon />
+            </IconButton>
+            <Menu
+                open={Boolean(userMenuAnchor)}
+                anchorEl={userMenuAnchor}
+                onClose={() => setUserMenuAnchor(null)}
+            >
+                {auth ? (
+                    <MenuItem onClick={logOutAndNavigate}>Log out</MenuItem>
+                ) : (
+                    <MenuItem onClick={goToAuthorization}>Login</MenuItem>
+                )}
+            </Menu>
+        </Box>
+    );
 };
 
 export default UserMenu;

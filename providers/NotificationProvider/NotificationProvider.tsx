@@ -2,7 +2,7 @@
 import { createContext, useCallback, useEffect, useRef } from "react";
 import { SnackbarProvider } from "notistack";
 import { io } from "socket.io-client";
-import type NotificationMessage from "../../types/NotificationMessage";
+import type NotificationMessage from "@/types/NotificationMessage";
 
 type newListener = (data: NotificationMessage) => void;
 

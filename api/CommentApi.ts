@@ -1,4 +1,4 @@
-import type CommentInterface from "../interfaces/commentInterface";
+import type CommentInterface from "@/types/CommentItem";
 import ApiWrapper from "./ApiWrapper";
 
 class CommentApi extends ApiWrapper {

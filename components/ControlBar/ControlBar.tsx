@@ -9,12 +9,12 @@ const ControlBar = () => {
     <AppBar position="fixed" elevation={0}>
       <Toolbar>
         <Box sx={{ color: "white" }}>
-          <Link href="/stripe/1">
+          <Link href="/stripes/1">
             <IconButton aria-label="Stripe" color="inherit">
               <HomeIcon />
             </IconButton>
           </Link>
-          <Link href="/home">
+          <Link href="/my-exhibits">
             <Button variant="text" color="inherit">
               My Posts
             </Button>

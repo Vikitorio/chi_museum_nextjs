@@ -1,22 +1,5 @@
+import ExibitsPage from "@/types/ExibitsPage";
 import ApiWrapper from "./ApiWrapper";
-
-interface ExibitsPage {
-  total: number;
-  page: string;
-  lastPage: number;
-  data: ExibitItem[];
-}
-interface ExibitItem {
-  id: number;
-  imageUrl: string;
-  description: string;
-  user: {
-    id: number;
-    username: string;
-  };
-  commentCount: number;
-  createdAt: string;
-}
 
 class ExhibitsApi extends ApiWrapper {
   constructor(rootUrl: string) {

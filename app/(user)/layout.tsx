@@ -1,5 +1,5 @@
-import ControlBar from "../../components/ControlBar/ControlBar";
-import NotificationDisplayer from "../../components/NotificationDisplayer/NotificationDisplayer";
+import ControlBar from "@/components/ControlBar/ControlBar";
+import NotificationDisplayer from "@/components/NotificationDisplayer/NotificationDisplayer";
 
 const UserLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -17,7 +17,7 @@ const UserLayout = ({ children }: { children: React.ReactNode }) => {
           width: "100%",
         }}
       >
-        {/*<NotificationDisplayer />*/}
+        <NotificationDisplayer />
         {children}
       </div>
     </>

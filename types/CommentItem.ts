@@ -1,4 +1,4 @@
-export default interface CommentInterface {
+export default interface CommentItem {
   id: number;
   text: string;
   createdAt: string;

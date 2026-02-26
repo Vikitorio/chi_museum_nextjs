@@ -7,6 +7,7 @@ import store from "@/redux-store/store";
 import NotificationProvider from "@/providers/NotificationProvider/NotificationProvider";
 import ReduxStoreProvider from "@/providers/ReduxStoreProvider/ReduxStoreProvider";
 import { getThemeFromCookie } from "@/providers/ThemeProvider/ThemeFromCookies";
+import AuthStateUpdate from "@/providers/AuthorizationStateUpdate/AuthorizationStateUpdate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,11 +44,14 @@ export default async function RootLayout({
             justifyContent: "center",
           }}
         >
-          <ReduxStoreProvider>
-            <CustomThemeProvider initial={theme}>
-              {children}
-            </CustomThemeProvider>
-          </ReduxStoreProvider>
+          <NotificationProvider>
+            <ReduxStoreProvider>
+              <AuthStateUpdate />
+              <CustomThemeProvider initial={theme}>
+                {children}
+              </CustomThemeProvider>
+            </ReduxStoreProvider>
+          </NotificationProvider>
         </div>
       </body>
     </html>

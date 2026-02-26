@@ -9,9 +9,9 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import Comment from "../Comment/Comment";
-import commentApi from "../../api/CommentApi";
+import commentApi from "@/api/CommentApi";
 import { useRequest } from "ahooks";
-import type CommentInterface from "../../interfaces/commentInterface";
+import type CommentInterface from "@/types/CommentItem";
 
 interface CommentStripeProps {
   postId: number;
